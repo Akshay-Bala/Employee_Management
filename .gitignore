@@ -1,0 +1,37 @@
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Laravel dependencies
+**/vendor/
+
+# Laravel logs and generated cache
+**/storage/logs/*
+**/bootstrap/cache/*.php
+
+# Node dependencies
+**/node_modules/
+
+# Flutter generated files
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+
+# IDE files
+**/.idea/
+**/*.iml
+**/.vscode/
+
+# Android local configuration
+**/android/local.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
