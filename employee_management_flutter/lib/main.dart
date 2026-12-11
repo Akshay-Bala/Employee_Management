@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'app/router/app_route_names.dart';
 import 'app/router/app_router.dart';
+import 'core/config/colors.dart';
 import 'features/employees/data/employee_api_service.dart';
 import 'features/employees/presentation/providers/employee_provider.dart';
 
@@ -25,11 +26,11 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'Employee Directory',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF315C83)),
-          scaffoldBackgroundColor: const Color(0xFFF4F6F8),
+          colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
+          scaffoldBackgroundColor: AppColors.scaffoldBackground,
           appBarTheme: const AppBarTheme(
-            backgroundColor: Color(0xFF17324D),
-            foregroundColor: Colors.white,
+            backgroundColor: AppColors.darkBlue,
+            foregroundColor: AppColors.white,
             elevation: 0,
           ),
           cardTheme: CardThemeData(

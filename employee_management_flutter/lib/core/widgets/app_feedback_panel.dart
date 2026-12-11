@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../config/colors.dart';
+
 class AppFeedbackPanel extends StatelessWidget {
   const AppFeedbackPanel({
     super.key,
@@ -21,13 +23,13 @@ class AppFeedbackPanel extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 42, color: const Color(0xFF8290A0)),
+          Icon(icon, size: 42, color: AppColors.mutedIcon),
           const SizedBox(height: 14),
           Text(
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Color(0xFF17324D),
+              color: AppColors.darkBlue,
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
@@ -36,12 +38,9 @@ class AppFeedbackPanel extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Color(0xFF627386)),
+            style: const TextStyle(color: AppColors.secondaryText),
           ),
-          if (action != null) ...[
-            const SizedBox(height: 18),
-            action!,
-          ],
+          if (action != null) ...[const SizedBox(height: 18), action!],
         ],
       ),
     );

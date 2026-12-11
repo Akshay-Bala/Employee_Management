@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/router/app_route_names.dart';
+import '../../../../core/config/colors.dart';
 import '../../../../core/widgets/app_feedback_panel.dart';
 import '../../domain/employee.dart';
 import '../providers/employee_provider.dart';
@@ -31,9 +32,9 @@ class EmployeeListScreen extends StatelessWidget {
           floatingActionButton: FloatingActionButton.extended(
             key: const ValueKey('addEmployee'),
             onPressed: () async {
-              final result = await Navigator.of(context).pushNamed<Object?>(
-                AppRouteNames.addEmployee,
-              );
+              final result = await Navigator.of(
+                context,
+              ).pushNamed<Object?>(AppRouteNames.addEmployee);
               if (context.mounted && result is Employee) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -137,14 +138,14 @@ class _DirectoryHeader extends StatelessWidget {
                 'Team directory',
                 style: textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF17324D),
+                  color: AppColors.darkBlue,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 'Browse employee details and current status.',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF627386),
+                  color: AppColors.secondaryText,
                 ),
               ),
             ],
@@ -154,13 +155,13 @@ class _DirectoryHeader extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.white,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
             '$count ${count == 1 ? 'employee' : 'employees'}',
             style: const TextStyle(
-              color: Color(0xFF315C83),
+              color: AppColors.primary,
               fontWeight: FontWeight.w600,
             ),
           ),

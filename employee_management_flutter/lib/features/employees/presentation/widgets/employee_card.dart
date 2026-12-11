@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/config/colors.dart';
 import '../../domain/employee.dart';
 
 class EmployeeCard extends StatelessWidget {
@@ -10,23 +11,23 @@ class EmployeeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final highlightColor = employee.isHighlighted
-        ? const Color(0xFF2E7D32)
-        : const Color(0xFF315C83);
+        ? AppColors.success
+        : AppColors.primary;
     final secondaryColor = employee.isHighlighted
-        ? const Color(0xFF2E7D32)
-        : const Color(0xFF627386);
+        ? AppColors.success
+        : AppColors.secondaryText;
 
     return Card(
       key: ValueKey('employee-${employee.id}'),
       color: employee.isHighlighted
-          ? const Color(0xFFEAF6EC)
-          : Colors.white,
+          ? AppColors.successBackground
+          : AppColors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(
           color: employee.isHighlighted
-              ? const Color(0xFF9CCC9F)
-              : const Color(0xFFE3E8ED),
+              ? AppColors.successBorder
+              : AppColors.border,
         ),
       ),
       child: Padding(
@@ -38,8 +39,8 @@ class EmployeeCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   backgroundColor: employee.isHighlighted
-                      ? const Color(0xFFD4EBD7)
-                      : const Color(0xFFE8EEF4),
+                      ? AppColors.successAvatarBackground
+                      : AppColors.avatarBackground,
                   foregroundColor: highlightColor,
                   child: Text(
                     employee.name.isEmpty
@@ -58,7 +59,7 @@ class EmployeeCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFF17324D),
+                          color: AppColors.darkBlue,
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                         ),
@@ -68,7 +69,7 @@ class EmployeeCard extends StatelessWidget {
                         '${employee.designation} · ${employee.department}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Color(0xFF627386)),
+                        style: const TextStyle(color: AppColors.secondaryText),
                       ),
                     ],
                   ),
@@ -83,7 +84,7 @@ class EmployeeCard extends StatelessWidget {
                 const Icon(
                   Icons.email_outlined,
                   size: 17,
-                  color: Color(0xFF8290A0),
+                  color: AppColors.mutedIcon,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -91,7 +92,7 @@ class EmployeeCard extends StatelessWidget {
                     employee.email,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Color(0xFF46586A)),
+                    style: const TextStyle(color: AppColors.text),
                   ),
                 ),
               ],
@@ -157,13 +158,13 @@ class _StatusLabel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0F3F6),
+        color: AppColors.statusBackground,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Text(
         status.toUpperCase(),
         style: const TextStyle(
-          color: Color(0xFF526477),
+          color: AppColors.statusText,
           fontSize: 10,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.4,
@@ -189,7 +190,7 @@ class _EmployeeDetail extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: const Color(0xFF8290A0)),
+        Icon(icon, size: 15, color: AppColors.mutedIcon),
         const SizedBox(width: 6),
         Text(text, style: TextStyle(color: color, fontSize: 12)),
       ],

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../core/config/colors.dart';
 import '../providers/employee_provider.dart';
 
 class AddEmployeeScreen extends StatefulWidget {
@@ -175,14 +176,14 @@ class _AddEmployeeScreenState extends State<AddEmployeeScreen> {
                         'Employee details',
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(
-                              color: const Color(0xFF17324D),
+                              color: AppColors.darkBlue,
                               fontWeight: FontWeight.w700,
                             ),
                       ),
                       const SizedBox(height: 4),
                       const Text(
                         'Complete the fields below to add a record to the directory.',
-                        style: TextStyle(color: Color(0xFF627386)),
+                        style: TextStyle(color: AppColors.secondaryText),
                       ),
                       const SizedBox(height: 22),
                       _textField(
@@ -306,8 +307,9 @@ class _AddEmployeeScreenState extends State<AddEmployeeScreen> {
                           ),
                         ),
                       ],
-                      for (final error
-                          in _serverErrors.values.expand((errors) => errors))
+                      for (final error in _serverErrors.values.expand(
+                        (errors) => errors,
+                      ))
                         Text(
                           error,
                           style: TextStyle(
