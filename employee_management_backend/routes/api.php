@@ -1,12 +1,13 @@
 
 <?php
 
+use App\Http\Controllers\Api\EmployeeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\EmployeeController;
 
 // Employee listing API
 Route::get('/employees', [EmployeeController::class, 'index']);
+Route::post('/employees', [EmployeeController::class, 'store']);
 
 // Default authenticated user API
 Route::get('/user', function (Request $request) {
