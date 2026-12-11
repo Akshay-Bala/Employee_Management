@@ -32,3 +32,9 @@ flutter run --dart-define=EMPLOYEE_API_BASE_URL=http://<backend-host>:8000/api/
 
 The Android debug build allows cleartext traffic for local HTTP development.
 Release builds should use HTTPS.
+
+## Company setup and handover
+
+See the [setup and handover guide](../docs/SETUP_AND_HANDOVER_GUIDE.md) for
+clone instructions, MySQL Workbench configuration, Laravel setup, API
+verification, and connecting to a company-hosted backend.
