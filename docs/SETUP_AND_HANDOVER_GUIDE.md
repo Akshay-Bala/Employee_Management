@@ -8,6 +8,14 @@ repository and connecting it to a local or company-hosted Laravel API.
 
 Repository: <https://github.com/Akshay-Bala/Employee_Management>
 
+### Submission contents
+
+| Deliverable | Location |
+| --- | --- |
+| Source code | `employee_management_backend/` and `employee_management_flutter/` in the repository's `main` branch |
+| Project specification | [PROJECT_SPECIFICATION.md](./PROJECT_SPECIFICATION.md) |
+| Setup and run instructions | This guide |
+
 The application has two projects:
 
 - `employee_management_backend`: Laravel REST API. It validates employee data
@@ -41,7 +49,53 @@ The MySQL port is machine-specific. The original local setup used port `3307`;
 many installations use `3306`. Use the port configured by the MySQL Server
 instance, not a port copied blindly from this guide.
 
-## 3. Clone the repository
+## 3. Quick start on Windows
+
+This is the shortest path from a fresh clone to a running local app. Follow
+the detailed sections below for database configuration, API checks, and
+company-hosted backend setup.
+
+1. Clone the source repository and enter its root:
+
+   ```powershell
+   git clone https://github.com/Akshay-Bala/Employee_Management.git
+   Set-Location .\Employee_Management
+   ```
+
+2. Create the `employee_management` database in MySQL Workbench, then open a
+   backend terminal and install/configure Laravel:
+
+   ```powershell
+   Set-Location .\employee_management_backend
+   composer install
+   Copy-Item .env.example .env
+   php artisan key:generate
+   ```
+
+   Set the MySQL connection values in `.env` before migrating. Do not commit
+   this file or share its password.
+
+3. Create the database tables and start Laravel:
+
+   ```powershell
+   php artisan config:clear
+   php artisan migrate
+   php artisan serve --host=0.0.0.0 --port=8000
+   ```
+
+4. In a separate Flutter terminal, install packages and run the app:
+
+   ```powershell
+   Set-Location .\employee_management_flutter
+   flutter pub get
+   flutter run
+   ```
+
+   Android emulators use `http://10.0.2.2:8000/api/` by default. Windows and
+   web targets use `http://127.0.0.1:8000/api/`. See Section 8 to point the app
+   to a company-hosted API.
+
+## 4. Clone the repository
 
 In PowerShell:
 
@@ -53,7 +107,7 @@ git checkout main
 
 The repository's `main` branch contains the current implementation.
 
-## 4. Create and connect the MySQL database
+## 5. Create and connect the MySQL database
 
 MySQL Workbench is a client for the MySQL Server; Laravel connects to the
 server, not to Workbench itself.
@@ -90,7 +144,7 @@ Change `DB_PORT`, database name, host, user, and password to match the actual
 server. Replace the example placeholders; do not copy them literally. Flutter
 must never receive these database credentials.
 
-## 5. Install and configure the Laravel backend
+## 6. Install and configure the Laravel backend
 
 Open a second PowerShell terminal:
 
@@ -150,7 +204,7 @@ php artisan route:list --path=api/employees
 
 The output should show `GET|HEAD api/employees` and `POST api/employees`.
 
-## 6. Verify the API
+## 7. Verify the API
 
 From PowerShell on the computer running Laravel:
 
@@ -204,7 +258,7 @@ new database ID. Phone is optional, but when supplied it must be exactly ten
 digits. Required fields, email uniqueness, status, and a non-future joining
 date are validated by the backend. Validation failures return HTTP `422`.
 
-## 7. Install and run the Flutter app
+## 8. Install and run the Flutter app
 
 Open a third terminal:
 
@@ -243,7 +297,7 @@ flutter run --dart-define=EMPLOYEE_API_BASE_URL=http://192.168.1.20:8000/api/
 
 Replace the example IP with the development computer's actual address.
 
-## 8. Connect Flutter to a company-hosted backend
+## 9. Connect Flutter to a company-hosted backend
 
 The Flutter API base URL is configurable at build/run time with
 `EMPLOYEE_API_BASE_URL`. For example:
@@ -274,7 +328,7 @@ origin through its CORS configuration. For release builds, use HTTPS. The
 Android project permits cleartext HTTP for local debug development; do not
 rely on that for production.
 
-## 9. What the current application does
+## 10. What the current application does
 
 - Loads and displays all employee records.
 - Displays loading, error, and empty states, with a retry action on load
@@ -287,7 +341,7 @@ rely on that for production.
 Employee details, editing, deleting, pagination, and authentication are not
 implemented in the current application.
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 | Symptom | Check |
 | --- | --- |
@@ -303,7 +357,7 @@ The Laravel feature tests use an in-memory SQLite database configured in
 `phpunit.xml`. Run `php artisan test` only when PHP's `pdo_sqlite` extension is
 available. Do not point destructive test migrations at a production database.
 
-## 11. Handover and credential handling
+## 12. Handover and credential handling
 
 - Share the repository URL and the branch (`main`); do not share `.env`.
 - Each recipient should create their own `.env` from `.env.example` and enter
