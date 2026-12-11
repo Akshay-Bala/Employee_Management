@@ -88,7 +88,7 @@ MySQL installation):
 ``` env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
-DB_PORT=3306
+DB_PORT=3307
 DB_DATABASE=employee_management
 DB_USERNAME=your_database_username
 DB_PASSWORD=your_database_password
